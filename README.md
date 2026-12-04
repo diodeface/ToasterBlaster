@@ -36,7 +36,9 @@ Most if not all hardware can be purchased on sites like aliexpress or ebay. <br>
 ## Wiring
 
 ### MAX7219 LED Dot matrix
-MAX7219 can be daisy chained. Wire up displays in this order:<br>
+<img src="docs/images/diagrams/max7219.png" height="150" />
+
+MAX7219 can be daisy chained. Wire up displays in this order:
 
 - ESP32
 1. Eye Left (16x8)
@@ -46,7 +48,6 @@ MAX7219 can be daisy chained. Wire up displays in this order:<br>
 5. Mouth Right (32x8)
 6. Eye Right (16x8)
 
-<br>
 
 | MAX7219 | ESP32 |
 | - | - |
@@ -54,47 +55,58 @@ MAX7219 can be daisy chained. Wire up displays in this order:<br>
 | CS | 5 |
 | CLK | 18 |
 
-**Use an external 5V power supply!** Powering the matrixes from the 5V pin on your ESP32 board is not recommended. Also avoid using dupont cables and solder directly instead.<br><br>
+
+**Use an external 5V power supply!** Powering the matrixes from the 5V pin on your ESP32 board is not recommended. Also avoid using dupont cables and solder directly instead.<br><br><br>
 
 ### SSD1306 heads up display
+<img src="docs/images/diagrams/ssd1306.png" height="150" />
+
 | SSD1306 | ESP32 |
 | - | - |
 | SCL | 22 |
 | SDA | 21 |
 
-Both 3.3V or 5V should work for power<br><br>
+Both 3.3V or 5V should work for power<br><br><br>
 
 ### TCRT5000 infrared sensor
+
+<img src="docs/images/diagrams/sensors.png" height="150" />
+
 **For better tracking and easier calibration use the analog output.**
 | TCRT5000 | ESP32 |
 | - | - |
 | A0 | 39 (marked SN or VN) for analog |
 | D0 | 19 for digital |
 
-Use 3.3V for power<br><br>
+Use 3.3V for power<br><br><br>
 
 ### WS2812 LED strip
+<img src="docs/images/diagrams/ws2812.png" height="150" />
+
 | WS2812 | ESP32 |
 | - | - |
 | DIN | 15 |
 
-Use an **external** 5V power supply<br><br>
+Use an **external** 5V power supply<br><br><br>
 
 ### MAX9814 Electret microphone module
+
+<img src="docs/images/diagrams/sensors.png" height="150" />
+
 | MAX9814 | ESP32 |
 | - | - |
 | DIN | 36 (marked VP) |
 
 Connect VDD to 3.3V<br>
 Connect AR to GND for a 1:500 attack/release ratio<br>
-Connect GAIN to VDD for a 40dB gain<br>
+Connect GAIN to VDD for a 40dB gain<br><br><br>
 
 ### Fan PWM Control
 | Fan header | ESP32 |
 | - | - |
 | PWM (Blue) | 16 |
 
-Use an **external** 5V power supply<br><br>
+Use an **external** 5V power supply<br><br><br>
 
 ## Software setup
 - You'll need [Visual Studio code](https://code.visualstudio.com) with the PlafromIO IDE extension installed. 

@@ -37,12 +37,12 @@ class Controller_SpectrumAnalyzer : public Controller {
   private:
     DisplayManager* displayManager;
 
-    int16_t samples[SAMPLES];
-    double vReal[SAMPLES];
-    double vImag[SAMPLES];
+    i16 samples[SAMPLES];
+    f64 vReal[SAMPLES];
+    f64 vImag[SAMPLES];
 
-    int bandValues[16];
-    uint8_t barValues[16];
+    i32 bandValues[16];
+    u8 barValues[16];
     f32 peakGravity[16];
     f32 peakValues[16];
 
@@ -74,7 +74,7 @@ class Controller_SpectrumAnalyzer : public Controller {
         i2s_driver_install(I2S_NUM_0, &i2s_config, 0, NULL);
         i2s_set_adc_mode(ADC_UNIT_1, ADC1_CHANNEL_0);
 
-        for(int i = 0; i < 16; i++) {
+        for(i32 i = 0; i < 16; i++) {
             peakValues[i] = 0.0f;
             peakGravity[i] = 0.0f;
             barValues[i] = 0;
@@ -86,7 +86,7 @@ class Controller_SpectrumAnalyzer : public Controller {
         size_t bytes_read;
         i2s_read(I2S_NUM_0, samples, sizeof(samples), &bytes_read, portMAX_DELAY);
 
-        for(uint16_t i = 0; i < SAMPLES; i++) {
+        for(u16 i = 0; i < SAMPLES; i++) {
             vReal[i] = samples[i];
             vImag[i] =
                 0.0;  // Imaginary part must be zeroed in case of looping to avoid wrong calculations and overflows
@@ -99,36 +99,36 @@ class Controller_SpectrumAnalyzer : public Controller {
         FFT.ComplexToMagnitude();
 
         // Reset bandValues[]
-        for(int i = 0; i < 16; i++) {
+        for(i32 i = 0; i < 16; i++) {
             bandValues[i] = 0;
         }
 
         // Analyse FFT results
-        for(int i = 2; i < (SAMPLES / 2); i++) {  // Don't use sample 0 and only first SAMPLES/2 are usable. Each array
+        for(i32 i = 2; i < (SAMPLES / 2); i++) {  // Don't use sample 0 and only first SAMPLES/2 are usable. Each array
                                                   // element represents a frequency bin and its value the amplitude.
             if(vReal[i] > NOISE) {                // Add a crude noise filter
-                if(i <= 2) bandValues[0] += (int)vReal[i];
-                if(i > 2 && i <= 3) bandValues[1] += (int)vReal[i];
-                if(i > 3 && i <= 5) bandValues[2] += (int)vReal[i];
-                if(i > 5 && i <= 7) bandValues[3] += (int)vReal[i];
-                if(i > 7 && i <= 9) bandValues[4] += (int)vReal[i];
-                if(i > 9 && i <= 13) bandValues[5] += (int)vReal[i];
-                if(i > 13 && i <= 18) bandValues[6] += (int)vReal[i];
-                if(i > 18 && i <= 25) bandValues[7] += (int)vReal[i];
-                if(i > 25 && i <= 36) bandValues[8] += (int)vReal[i];
-                if(i > 36 && i <= 50) bandValues[9] += (int)vReal[i];
-                if(i > 50 && i <= 69) bandValues[10] += (int)vReal[i];
-                if(i > 69 && i <= 97) bandValues[11] += (int)vReal[i];
-                if(i > 97 && i <= 135) bandValues[12] += (int)vReal[i];
-                if(i > 135 && i <= 189) bandValues[13] += (int)vReal[i];
-                if(i > 189 && i <= 264) bandValues[14] += (int)vReal[i];
-                if(i > 264) bandValues[15] += (int)vReal[i];
+                if(i <= 2) bandValues[0] += (i32)vReal[i];
+                if(i > 2 && i <= 3) bandValues[1] += (i32)vReal[i];
+                if(i > 3 && i <= 5) bandValues[2] += (i32)vReal[i];
+                if(i > 5 && i <= 7) bandValues[3] += (i32)vReal[i];
+                if(i > 7 && i <= 9) bandValues[4] += (i32)vReal[i];
+                if(i > 9 && i <= 13) bandValues[5] += (i32)vReal[i];
+                if(i > 13 && i <= 18) bandValues[6] += (i32)vReal[i];
+                if(i > 18 && i <= 25) bandValues[7] += (i32)vReal[i];
+                if(i > 25 && i <= 36) bandValues[8] += (i32)vReal[i];
+                if(i > 36 && i <= 50) bandValues[9] += (i32)vReal[i];
+                if(i > 50 && i <= 69) bandValues[10] += (i32)vReal[i];
+                if(i > 69 && i <= 97) bandValues[11] += (i32)vReal[i];
+                if(i > 97 && i <= 135) bandValues[12] += (i32)vReal[i];
+                if(i > 135 && i <= 189) bandValues[13] += (i32)vReal[i];
+                if(i > 189 && i <= 264) bandValues[14] += (i32)vReal[i];
+                if(i > 264) bandValues[15] += (i32)vReal[i];
             }
         }
 
-        for(int i = 0; i < 16; i++) {
+        for(i32 i = 0; i < 16; i++) {
             // calculate bar heights
-            uint8_t newValue = map(bandValues[i], 0, 20000, 0, 8);
+            u8 newValue = map(bandValues[i], 0, 20000, 0, 8);
             barValues[i] = max(newValue > 8 ? 8 : newValue, barValues[i] - BANDFALLOFF);
 
             // calculate peak positions
@@ -143,7 +143,7 @@ class Controller_SpectrumAnalyzer : public Controller {
 
         for (Display* d : *displayManager->getDisplays(MOUTH)){
             Clear::clear(d->bitmapBuffer, d->getSize());
-            for(int i = 0; i < 16; i++) { 
+            for(i32 i = 0; i < 16; i++) { 
                 // draw bars
                 if(barValues[i] > 0) {
                     Rectangle::rectangle(d->bitmapBuffer, d->getSize(), i * 2, 8 - barValues[i], 2, barValues[i], DRAW_MODE_1);
@@ -156,7 +156,7 @@ class Controller_SpectrumAnalyzer : public Controller {
 
         // draw on hud
         displayManager->hud->clearBottom();
-        for(int i = 0; i < 16; i++) { 
+        for(i32 i = 0; i < 16; i++) { 
             // draw bars
             if(barValues[i] > 0) {
                 displayManager->hud->drawBox(i * 8, 64 - barValues[i] * 6, 6, barValues[i] * 6);

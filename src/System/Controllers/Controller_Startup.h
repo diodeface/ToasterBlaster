@@ -62,10 +62,10 @@ class Controller_Startup : public Controller {
     }
 
     void drawSpinner() {
-        f32 t = (float)time / 100000.0f;
+        f32 t = (f32)time / 100000.0f;
         displayManager->hud->setDrawBuffer(HUD_BUFFER_SUB);
         for (u8 i = 1; i < 4; i++) {
-            f32 offset = t + (float)i;
+            f32 offset = t + (f32)i;
             displayManager->hud->drawBox(
                 110 - sin(offset) * 5 - (i >> 1),
                 40  + cos(offset) * 5 - (i >> 1),

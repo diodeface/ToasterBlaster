@@ -26,7 +26,7 @@ namespace Gamepad {
 
         }
 
-        void onDisconnect (NimBLEClient* client, int reason) override {
+        void onDisconnect (NimBLEClient* client, i32 reason) override {
             TOASTER_LOG("Bluetooth gamepad disconnected (reason: %d).\n", reason);
             NimBLEDevice::deleteClient(client);
             state = GAMEPAD_DISCONNECTED;
@@ -40,7 +40,7 @@ namespace Gamepad {
             return;
         }
 
-        virtual bool onConfirmPIN(uint32_t pin) {
+        virtual bool onConfirmPIN(u32 pin) {
             return true;
         }
     };
@@ -56,7 +56,7 @@ namespace Gamepad {
 
     void handleInput (
         NimBLERemoteCharacteristic* characteristic, 
-        uint8_t* data, size_t length, bool isNotify) { 
+        u8* data, size_t length, bool isNotify) { 
         u16 handle = characteristic->getHandle();
 
         readInput(

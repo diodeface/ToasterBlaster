@@ -246,10 +246,10 @@ void createButtonMapping() {
 
         // change face sets
         {BTN_FACESET1, BTN_STATE_PRESSED, [](){
-            changeController( new Controller_FaceSwitcher( displayManager, sequencePlayer, &Sequences::joyBlush, &Sequences::spooked, &Sequences::neutral, &Sequences::blushing, &Sequences::joy, &Sequences::angry, &Sequences::angryHappy, &Sequences::annoyed ));
+            changeController( new Controller_FaceSwitcher( displayManager, sequencePlayer, &Sequences::joyBlush, &Sequences::spooked, &Sequences::neutral, &Sequences::blushing, &Sequences::joy, &Sequences::angry, &Sequences::angryHappy, &Sequences::squinting ));
         }},
         {BTN_FACESET2, BTN_STATE_PRESSED, [](){ 
-            changeController( new Controller_FaceSwitcher( displayManager, sequencePlayer, &Sequences::heartEyes, &Sequences::questioning, &Sequences::dizzy, &Sequences::exclamation, &Sequences::dead, &Sequences::squinting, &Sequences::powerOff, &Sequences::wink ));
+            changeController( new Controller_FaceSwitcher( displayManager, sequencePlayer, &Sequences::heartEyes, &Sequences::questioning, &Sequences::dizzy, &Sequences::exclamation, &Sequences::dead, &Sequences::annoyed, &Sequences::powerOff, &Sequences::wink ));
         }},
         {BTN_FACESET3, BTN_STATE_PRESSED, [](){ 
             changeController( new Controller_FaceSwitcher( displayManager, sequencePlayer, &Sequences::crying, &Sequences::batteryCheck, &Sequences::uwu, &Sequences::randomize, &Sequences::nope, &Sequences::powerOff, &Sequences::owo, &Sequences::dizzy ));

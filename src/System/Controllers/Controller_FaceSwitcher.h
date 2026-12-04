@@ -84,8 +84,8 @@ class Controller_FaceSwitcher : public Controller {
         u8 lineX = map(x, 0, 255, 0, 128);
         u8 lineY = map(y, 0, 255, 16, 64);
 
-        int16_t dx = 128 - (int16_t)x;
-        int16_t dy = 128 - (int16_t)y;
+        i16 dx = 128 - (i16)x;
+        i16 dy = 128 - (i16)y;
         
         if(abs(dx) < 64 && abs(dy) < 64) {
             setSequence(prevOctant);
@@ -96,12 +96,10 @@ class Controller_FaceSwitcher : public Controller {
 
         joystickCentered = false;
 
-        float angleRad = atan2(dy, dx);
-        float angleDeg = angleRad * (180.0 / M_PI);
-
+        f32 angleRad = atan2(dy, dx);
+        f32 angleDeg = angleRad * (180.0 / M_PI);
         if (angleDeg < 0) angleDeg += 360.0;
-
-        uint8_t octant = (uint8_t)((angleDeg + 22.5) / 45.0) % 8;
+        u8 octant = (u8)((angleDeg + 22.5) / 45.0) % 8;
 
         u8 prevDrawColor = displayManager->hud->getDrawColor();
         displayManager->hud->setDrawColor(2);
